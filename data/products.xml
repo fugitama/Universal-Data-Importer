@@ -1,0 +1,14 @@
+<products>
+    <product>
+        <id>5</id>
+        <name>rose</name>
+        <price>7</price>
+        <category>flower</category>
+    </product>
+    <product>
+        <id>6</id>
+        <name>sunflower</name>
+        <price>8</price>
+        <category>flower</category>
+    </product>
+</products>
