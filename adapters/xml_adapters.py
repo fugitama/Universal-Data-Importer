@@ -38,7 +38,7 @@ class XMLAdapter(DataAdapter):
             products.append({
                 "id": int(product.get("id") or product.findtext("id")),
                 "name": product.findtext("name"),
-                "price": float(product.findtext("price")),
+                "price": int|float(product.findtext("price")),
                 "category": product.findtext("category")
             })
 

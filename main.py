@@ -9,7 +9,7 @@ from services import DataImporter, DataAnalyzer, DataExporter
 def main() -> None:
     """Імпортувати товари та вивести середню й загальну ціну."""
     importer = DataImporter()
-    products = importer.import_data(CSVAdapter("data/products.csv"))
+    products = importer.import_data(JSONAdapter("data/products.json"))
 
     products_analyzer = DataAnalyzer(products)
     print(products_analyzer.calculate_average_price())
