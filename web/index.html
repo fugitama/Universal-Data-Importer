@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Конвертер даних товарів між CSV, JSON та XML">
+  <title>Universal Data Importer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">⇄</span><span>Universal<span class="muted"> Data Importer</span></span></div>
+  <a class="repo" href="https://github.com/fugitama/Universal-Data-Importer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</header>
+<main>
+  <div class="intro">
+    <h1>Конвертер даних<span>.</span></h1>
+    <p>Перетворюйте каталоги товарів між CSV, JSON та XML.</p>
+  </div>
+  <section class="workspace" aria-label="Конвертер даних">
+    <div class="format-bar">
+      <label>Вхідний формат<select id="source"><option value="csv">CSV</option><option value="json">JSON</option><option value="xml">XML</option></select></label>
+      <button class="swap" id="swap" type="button" title="Поміняти формати місцями" aria-label="Поміняти формати місцями">⇄</button>
+      <label>Вихідний формат<select id="target"><option value="csv">CSV</option><option value="json" selected>JSON</option><option value="xml">XML</option></select></label>
+      <button class="primary" id="convert" type="button">Конвертувати <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="panels">
+      <section class="panel">
+        <div class="panel-header"><h2>Вхідні дані <span class="tag" id="source-tag">CSV</span></h2><button type="button" id="example" class="link-button">Приклад</button></div>
+        <textarea id="input" aria-label="Вхідні дані" placeholder="Вставте дані або відкрийте файл…" spellcheck="false"></textarea>
+        <div class="panel-footer"><label class="file-button">↑ Завантажити файл<input id="file" type="file" accept=".csv,.json,.xml"></label><button class="link-button" id="clear" type="button">Очистити</button></div>
+      </section>
+      <section class="panel output-panel">
+        <div class="panel-header"><h2>Результат <span class="tag" id="target-tag">JSON</span></h2><button class="link-button" id="copy" type="button" disabled>Копіювати</button></div>
+        <textarea id="result" aria-label="Результат конвертації" readonly placeholder="Тут з’явиться результат…" spellcheck="false"></textarea>
+        <div class="panel-footer"><span id="result-size">Файл не створено</span><button id="download" class="secondary" type="button" disabled>↓ Завантажити</button></div>
+      </section>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Оберіть формати та додайте дані.</div>
+  </section>
+  <section class="metrics" aria-label="Аналіз товарів">
+    <div><p>Кількість товарів</p><strong id="count">—</strong></div>
+    <div><p>Загальна ціна</p><strong id="total">—</strong></div>
+    <div><p>Середня ціна</p><strong id="average">—</strong></div>
+  </section>
+  <div class="note"><span>ⓘ</span><p>Підтримувана структура товару: <code>id</code>, <code>name</code>, <code>price</code>, <code>category</code>. Додаткові поля не зберігаються.</p></div>
+</main>
+<footer>Universal Data Importer · CSV / JSON / XML</footer>
+</body>
+</html>
